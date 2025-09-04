@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wine Business Tabs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-white p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <h1 class="text-4xl font-serif text-gray-900">Heading Text</h1>
+
+      <!-- Tab Navigation -->
+      <ul
+        class="border-b border-gray-300 flex gap-8 overflow-x-auto scrollbar-hide whitespace-nowrap"
+        role="tablist"
+      >
+        <li class="flex-shrink-0">
+          <button
+            class="tab-button active px-0 py-4 font-medium focus:outline-none transition-all duration-300 relative"
+            data-tab="on-trade"
+          >
+            On Trade
+            <div class="tab-underline"></div>
+          </button>
+        </li>
+        <li class="flex-shrink-0">
+          <button
+            class="tab-button px-0 py-4 font-medium text-gray-600 focus:outline-none transition-all duration-300 relative"
+            data-tab="independents"
+          >
+            Independents
+            <div class="tab-underline"></div>
+          </button>
+        </li>
+        <li class="flex-shrink-0">
+          <button
+            class="tab-button px-0 py-4 font-medium text-gray-600 focus:outline-none transition-all duration-300 relative"
+            data-tab="multiples"
+          >
+            Multiples
+            <div class="tab-underline"></div>
+          </button>
+        </li>
+        <li class="flex-shrink-0">
+          <button
+            class="tab-button px-0 py-4 font-medium text-gray-600 focus:outline-none transition-all duration-300 relative"
+            data-tab="wine-list-design"
+          >
+            Wine List Design
+            <div class="tab-underline"></div>
+          </button>
+        </li>
+      </ul>
+
+      <!-- On Trade Tab Content -->
+      <div
+        id="on-trade"
+        class="tab-content active grid grid-cols-1 lg:grid-cols-2 gap-12"
+      >
+        <!-- Left Column - Header -->
+        <div class="lg:col-span-1">
+          <h2 class="text-2xl font-semibold text-gray-900 mb-6">On Trade</h2>
+        </div>
+
+        <!-- Right Column - Content -->
+        <div class="lg:col-span-1 space-y-6">
+          <p class="text-gray-700 leading-relaxed">
+            With much of our business coming from the supply of wine to the UK
+            on-trade, this is where our longest-standing expertise lies.
+          </p>
+
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+              Our customers receive:
+            </h3>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >Next (working) day delivery for customers based in London and
+                  most major cities, and 48 hours for customers based
+                  elsewhere.</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >Wine list production facility from our in-house design
+                  team</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >Training to give your staff the confidence to sell wines - we
+                  are an approved WSET provider</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >A huge array of events and tastings to discover new products
+                  and learn more about our wines</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >Individual personal service, insights and business knowledge
+                  from our WSET-trained account managers</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Point of Sale materials</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Independents Tab Content -->
+      <div
+        id="independents"
+        class="tab-content grid grid-cols-1 lg:grid-cols-2 gap-12"
+      >
+        <!-- Left Column - Header -->
+        <div class="lg:col-span-1">
+          <h2 class="text-2xl font-semibold text-gray-900 mb-6">
+            Independents
+          </h2>
+        </div>
+
+        <!-- Right Column - Content -->
+        <div class="lg:col-span-1 space-y-6">
+          <p class="text-gray-700 leading-relaxed">
+            We work closely with independent wine merchants and retailers across
+            the UK, providing personalized service and expert knowledge to help
+            grow your business.
+          </p>
+
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+              What we offer independents:
+            </h3>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >Flexible ordering with no minimum order requirements</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span
+                  >Exclusive access to limited edition and boutique wines</span
+                >
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Marketing support and promotional materials</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Staff training and wine education programs</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Competitive pricing and volume discounts</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Regular tastings and supplier events</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multiples Tab Content -->
+      <div
+        id="multiples"
+        class="tab-content grid grid-cols-1 lg:grid-cols-2 gap-12"
+      >
+        <!-- Left Column - Header -->
+        <div class="lg:col-span-1">
+          <h2 class="text-2xl font-semibold text-gray-900 mb-6">Multiples</h2>
+        </div>
+
+        <!-- Right Column - Content -->
+        <div class="lg:col-span-1 space-y-6">
+          <p class="text-gray-700 leading-relaxed">
+            Our dedicated team works with major retailers and supermarket
+            chains, providing reliable supply chains and consistent quality
+            across multiple locations.
+          </p>
+
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+              Multiples services include:
+            </h3>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>National distribution network with regional hubs</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Bulk ordering and volume pricing</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Consistent stock availability and forecasting</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Private label and exclusive range development</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Centralized account management</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Compliance and certification support</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wine List Design Tab Content -->
+      <div
+        id="wine-list-design"
+        class="tab-content grid grid-cols-1 lg:grid-cols-2 gap-12"
+      >
+        <!-- Left Column - Header -->
+        <div class="lg:col-span-1">
+          <h2 class="text-2xl font-semibold text-gray-900 mb-6">
+            Wine List Design
+          </h2>
+        </div>
+
+        <!-- Right Column - Content -->
+        <div class="lg:col-span-1 space-y-6">
+          <p class="text-gray-700 leading-relaxed">
+            Our in-house design team creates stunning, professional wine lists
+            that enhance your brand and help increase sales through better
+            presentation and organization.
+          </p>
+
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+              Design services include:
+            </h3>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Custom wine list design and layout</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Brand integration and logo placement</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Professional photography and imagery</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Digital and print-ready formats</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>Regular updates and seasonal changes</span>
+              </li>
+              <li class="flex items-start">
+                <span class="text-gray-400 mr-2">•</span>
+                <span>QR codes and digital integration</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image Section -->
+      <div>
+        <div
+          class="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center"
+        >
+          <div class="text-center text-gray-500">
+            <svg
+              class="w-16 h-16 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              ></path>
+            </svg>
+            <p>Wine glasses clinking image placeholder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .tab-button {
+        color: #4b5563;
+      }
+
+      .tab-button:hover {
+        color: #111827;
+      }
+
+      .tab-button.active {
+        color: #111827;
+      }
+
+      .tab-underline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: #374151;
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+        z-index: 10;
+      }
+
+      .tab-button.active .tab-underline {
+        transform: scaleX(1);
+      }
+
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+      }
+
+      .tab-content.active {
+        display: grid;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+
+    <script>
+      const tabButtons = document.querySelectorAll(".tab-button");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          const targetTab = this.getAttribute("data-tab");
+
+          // Remove active class from all buttons and contents
+          tabButtons.forEach((btn) => btn.classList.remove("active"));
+          tabContents.forEach((content) => content.classList.remove("active"));
+
+          // Add active class to clicked button and target content
+          this.classList.add("active");
+          document.getElementById(targetTab).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

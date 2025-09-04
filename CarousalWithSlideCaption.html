@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vineyard Carousel</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #1f2937;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .carousel-wrapper {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .carousel-container {
+        width: 100%;
+        height: 80vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+
+      .carousel-track {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        transition: transform 0.6s ease;
+        gap: 30px;
+      }
+
+      .slide {
+        flex-shrink: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.6s ease;
+        width: 400px;
+        height: 300px;
+        transform: scale(0.7);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .slide.center {
+        width: 800px;
+        height: 500px;
+        transform: scale(1);
+        opacity: 1;
+        pointer-events: auto;
+        border: 3px solid #ffffff;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Show only half of side slides */
+      .slide.half-visible {
+        width: 400px;
+        height: 300px;
+        transform: scale(0.9);
+        opacity: 0.6;
+        pointer-events: auto;
+      }
+
+      .slide.center .caption-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        border-radius: 0 0 13px 13px;
+      }
+
+      .slide.center .caption {
+        color: #374151;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .slide.center .download-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #6b7280;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .slide.center .download-btn:hover {
+        color: #374151;
+      }
+
+      .pagination {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        z-index: 10;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .dot.active {
+        background-color: #ffffff;
+        transform: scale(1.2);
+        width: 14px;
+        height: 14px;
+        box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+      }
+
+      .dot:hover:not(.active) {
+        background-color: rgba(255, 255, 255, 0.7);
+        transform: scale(1.1);
+      }
+
+      .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .nav-btn:hover {
+        background: white;
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .nav-btn.prev {
+        left: 1rem;
+      }
+
+      .nav-btn.next {
+        right: 1rem;
+      }
+
+      .nav-btn svg {
+        width: 24px;
+        height: 24px;
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="carousel-wrapper">
+      <div class="carousel-container">
+        <div class="carousel-track"></div>
+
+        <button class="nav-btn prev" id="prevBtn">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            ></path>
+          </svg>
+        </button>
+
+        <button class="nav-btn next" id="nextBtn">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pagination"></div>
+    </div>
+
+    <script>
+      class Carousel {
+        constructor(slidesData) {
+          this.slidesData = slidesData;
+          this.currentIndex = 0;
+          this.track = document.querySelector(".carousel-track");
+          this.pagination = document.querySelector(".pagination");
+          this.container = document.querySelector(".carousel-container");
+          this.prevBtn = document.getElementById("prevBtn");
+          this.nextBtn = document.getElementById("nextBtn");
+
+          this.renderSlides();
+          this.renderDots();
+
+          this.slides = document.querySelectorAll(".slide");
+          this.dots = document.querySelectorAll(".dot");
+
+          this.init();
+        }
+
+        renderSlides() {
+          this.track.innerHTML = this.slidesData
+            .map(
+              (item, index) => `
+              <div class="slide ${
+                index === this.currentIndex ? "center" : ""
+              }" data-index="${index}">
+                <img src="${item.image}" alt="Slide ${index + 1}" />
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        renderDots() {
+          this.pagination.innerHTML = this.slidesData
+            .map(
+              (_, index) => `
+              <div class="dot ${
+                index === this.currentIndex ? "active" : ""
+              }" data-index="${index}"></div>
+            `
+            )
+            .join("");
+        }
+
+        init() {
+          this.prevBtn.addEventListener("click", () => this.prev());
+          this.nextBtn.addEventListener("click", () => this.next());
+
+          this.dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => this.goTo(index));
+          });
+
+          this.slides.forEach((slide, index) => {
+            slide.addEventListener("click", () => {
+              if (index !== this.currentIndex) {
+                this.goTo(index);
+              }
+            });
+          });
+
+          this.updateCarousel();
+        }
+
+        prev() {
+          this.currentIndex =
+            this.currentIndex > 0
+              ? this.currentIndex - 1
+              : this.slidesData.length - 1;
+          this.updateCarousel();
+        }
+
+        next() {
+          this.currentIndex =
+            this.currentIndex < this.slidesData.length - 1
+              ? this.currentIndex + 1
+              : 0;
+          this.updateCarousel();
+        }
+
+        goTo(index) {
+          this.currentIndex = index;
+          this.updateCarousel();
+        }
+
+        updateCarousel() {
+          this.slides.forEach((slide, index) => {
+            const existingBar = slide.querySelector(".caption-bar");
+            if (existingBar) existingBar.remove();
+            slide.classList.remove("center", "half-visible");
+          });
+
+          const activeSlide = this.slides[this.currentIndex];
+          activeSlide.classList.add("center");
+
+          // add caption only to center
+          const captionBar = document.createElement("div");
+          captionBar.className = "caption-bar";
+          captionBar.innerHTML = `
+            <span class="caption">${
+              this.slidesData[this.currentIndex].caption
+            }</span>
+            <div class="download-btn">
+              <span>Download image</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 
+                      01-2-2H5a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+          `;
+          activeSlide.appendChild(captionBar);
+
+          // show only half of immediate neighbors
+          const prevSlide = this.slides[this.currentIndex - 1];
+          const nextSlide = this.slides[this.currentIndex + 1];
+          if (prevSlide) prevSlide.classList.add("half-visible");
+          if (nextSlide) nextSlide.classList.add("half-visible");
+
+          this.dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === this.currentIndex);
+          });
+
+          this.centerActiveSlide();
+        }
+
+        centerActiveSlide() {
+          const containerWidth = this.container.offsetWidth;
+          const containerCenter = containerWidth / 2;
+
+          let slidePosition = 0;
+          for (let i = 0; i < this.currentIndex; i++) {
+            slidePosition += 400 + 30;
+          }
+
+          slidePosition += 800 / 2;
+
+          const translateX = containerCenter - slidePosition;
+          this.track.style.transform = `translateX(${translateX}px)`;
+        }
+      }
+
+      const slidesData = [
+        {
+          image:
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop",
+          caption: "Beautiful vineyard landscape at sunset",
+        },
+        {
+          image:
+            "https://images.unsplash.com/photo-1474557157379-8aa74a6ef541?w=800&h=500&fit=crop",
+          caption: "Rows of grapevines in the golden hour",
+        },
+        {
+          image:
+            "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800&h=500&fit=crop",
+          caption: "Peaceful wine country scenery",
+        },
+        {
+          image:
+            "https://images.unsplash.com/photo-1506377711776-dbdc2f3c20d9?w=800&h=500&fit=crop",
+          caption: "Rolling hills covered with vineyards",
+        },
+        {
+          image:
+            "https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=800&h=500&fit=crop",
+          caption: "Harvest season in the wine valley",
+        },
+      ];
+
+      document.addEventListener("DOMContentLoaded", () => {
+        new Carousel(slidesData);
+      });
+    </script>
+  </body>
+</html>

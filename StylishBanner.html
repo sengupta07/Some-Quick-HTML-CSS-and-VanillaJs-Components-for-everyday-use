@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Working at Hallgarten - Hero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap");
+
+      .hero-bg {
+        background: #f2f3e6;
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+      }
+
+      .curve-animation {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .curve-animation-delayed {
+        animation: float 6s ease-in-out infinite;
+        animation-delay: 2s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Ensure SVGs scale properly */
+      .responsive-svg {
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Hero Section -->
+    <section
+      class="hero-bg h-[600px] md:h-[700px] lg:h-[800px] flex items-center justify-center relative overflow-hidden"
+    >
+      <!-- Background SVG Curves -->
+      <div class="absolute inset-0 pointer-events-none">
+        <!-- Main curved background shape (Vector 3) - now spans full width -->
+        <svg
+          class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 responsive-svg min-w-[100vw] h-2/3"
+          viewBox="0 0 1440 251"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M1440 3.44452C1389.04 3.44452 1338.08 3.44452 1287.13 3.4819C1183.12 3.4819 1076.76 -3.13468 972.042 5.23884C923.513 9.12655 882.343 18.1729 839.156 41.3123C798.286 63.218 761.935 92.6375 727.827 123.851C640.108 204.147 521.269 250.314 439.715 250.314H0"
+            fill="#F2F3E6"
+          />
+          <path
+            d="M1440 3.44452C1389.04 3.44452 1338.08 3.44452 1287.13 3.4819C1183.12 3.4819 1076.76 -3.13468 972.042 5.23884C923.513 9.12655 882.343 18.1729 839.156 41.3123C798.286 63.218 761.935 92.6375 727.827 123.851C640.108 204.147 521.269 250.314 439.715 250.314H0"
+            stroke="#333132"
+            stroke-miterlimit="10"
+          />
+        </svg>
+
+        <!-- Top-left curved line (Vector 1) - extends full width to left edge -->
+        <svg
+          class="absolute -top-12 left-0 responsive-svg min-w-1/2 h-1/4 curve-animation"
+          viewBox="0 0 714 115"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 114.314H439.715C516.708 114.314 626.933 73.1665 712.83 1"
+            stroke="#333132"
+            stroke-miterlimit="10"
+            stroke-width="1"
+          />
+        </svg>
+
+        <!-- Bottom-right curved line (Vector 2) - extends full width to right edge -->
+        <svg
+          class="absolute -bottom-12 right-0 responsive-svg min-w-1/2 h-1/4 curve-animation-delayed"
+          viewBox="0 0 713 115"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M714 0.686096H274.285C197.292 0.686096 87.0669 41.8335 1.16956 114"
+            stroke="#333132"
+            stroke-miterlimit="10"
+            stroke-width="1"
+          />
+        </svg>
+      </div>
+
+      <!-- Main Content -->
+      <div class="relative z-10 text-center px-6 mx-auto">
+        <!-- Text with background to hide middle curve -->
+        <div class="bg-[#F2F3E6] px-12 py-8 rounded-lg inline-block">
+          <h1
+            class="hero-title text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-gray-900 leading-none whitespace-nowrap"
+          >
+            Working at Hallgarten
+          </h1>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+      >
+        <svg
+          class="w-6 h-6 text-gray-600"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
+          ></path>
+        </svg>
+      </div>
+    </section>
+  </body>
+</html>

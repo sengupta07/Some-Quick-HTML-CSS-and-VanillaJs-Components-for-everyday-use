@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Carousel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .carousel-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .image-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .image-card.active {
+        transform: scale(1.05);
+        z-index: 10;
+      }
+      .image-card img {
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .pagination-dot {
+        transition: all 0.3s ease;
+      }
+      .pagination-dot.active {
+        background-color: #ef4444;
+        transform: scale(1.2);
+      }
+      .nav-arrow {
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+      }
+      .nav-arrow:hover {
+        background: rgba(255, 255, 255, 1);
+        transform: scale(1.1);
+      }
+      .caption-overlay {
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.4) 50%,
+          transparent 100%
+        );
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen carousel-container flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-6xl mx-auto">
+      <!-- Main Carousel Container -->
+      <div class="relative bg-white rounded-2xl shadow-2xl p-8">
+        <!-- Image Display Area -->
+        <div class="relative h-96 mb-6 overflow-hidden rounded-xl">
+          <!-- Main Images -->
+          <div
+            class="carousel-track flex absolute inset-0 transition-transform duration-500 ease-out"
+          >
+            <!-- Image 1 -->
+            <div class="image-card min-w-full relative">
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop"
+                alt="Vineyard landscape"
+                class="w-full h-full"
+              />
+              <div class="caption-overlay absolute inset-0 flex items-end">
+                <div class="text-white p-6">
+                  <p class="text-sm font-medium">
+                    Caption lorem ipsum dolor amet
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 2 -->
+            <div class="image-card min-w-full relative">
+              <img
+                src="https://images.unsplash.com/photo-1474557157379-8aa74a6ef541?w=800&h=400&fit=crop"
+                alt="Rolling hills vineyard"
+                class="w-full h-full"
+              />
+              <div class="caption-overlay absolute inset-0 flex items-end">
+                <div class="text-white p-6">
+                  <p class="text-sm font-medium">
+                    Beautiful vineyard landscape view
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 3 -->
+            <div class="image-card min-w-full relative">
+              <img
+                src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800&h=400&fit=crop"
+                alt="Mountain vineyard"
+                class="w-full h-full"
+              />
+              <div class="caption-overlay absolute inset-0 flex items-end">
+                <div class="text-white p-6">
+                  <p class="text-sm font-medium">
+                    Mountain vineyard scenic view
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 4 -->
+            <div class="image-card min-w-full relative">
+              <img
+                src="https://images.unsplash.com/photo-1506377711776-dbdc2f3c20d9?w=800&h=400&fit=crop"
+                alt="Sunset vineyard"
+                class="w-full h-400"
+              />
+              <div class="caption-overlay absolute inset-0 flex items-end">
+                <div class="text-white p-6">
+                  <p class="text-sm font-medium">
+                    Golden hour vineyard landscape
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image 5 -->
+            <div class="image-card min-w-full relative">
+              <img
+                src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=800&h=400&fit=crop"
+                alt="Coastal vineyard"
+                class="w-full h-full"
+              />
+              <div class="caption-overlay absolute inset-0 flex items-end">
+                <div class="text-white p-6">
+                  <p class="text-sm font-medium">
+                    Coastal vineyard with ocean view
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thumbnail Strip - Left Side -->
+          <div
+            class="absolute left-4 top-1/2 transform -translate-y-1/2 flex flex-col space-y-2"
+          >
+            <div
+              class="thumbnail-left w-16 h-12 rounded-lg overflow-hidden opacity-60 cursor-pointer transition-all duration-300 hover:opacity-100"
+              data-index="0"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?w=100&h=60&fit=crop"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div
+              class="thumbnail-left w-16 h-12 rounded-lg overflow-hidden opacity-60 cursor-pointer transition-all duration-300 hover:opacity-100"
+              data-index="1"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=100&h=60&fit=crop"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Thumbnail Strip - Right Side -->
+          <div
+            class="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col space-y-2"
+          >
+            <div
+              class="thumbnail-right w-16 h-12 rounded-lg overflow-hidden opacity-60 cursor-pointer transition-all duration-300 hover:opacity-100"
+              data-index="3"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1506377711776-dbdc2f3c20d9?w=100&h=60&fit=crop"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div
+              class="thumbnail-right w-16 h-12 rounded-lg overflow-hidden opacity-60 cursor-pointer transition-all duration-300 hover:opacity-100"
+              data-index="4"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=100&h=60&fit=crop"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Navigation Arrows -->
+          <button
+            class="nav-arrow absolute left-6 top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
+            id="prevBtn"
+          >
+            <svg
+              class="w-6 h-6 text-gray-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+          </button>
+
+          <button
+            class="nav-arrow absolute right-6 top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
+            id="nextBtn"
+          >
+            <svg
+              class="w-6 h-6 text-gray-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="flex items-center justify-between">
+          <!-- Caption -->
+          <div class="flex-1">
+            <p class="text-gray-600 text-sm font-medium" id="currentCaption">
+              Caption lorem ipsum dolor amet
+            </p>
+          </div>
+
+          <!-- Download Button -->
+          <button
+            class="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors duration-300 mr-6"
+          >
+            <span class="text-sm font-medium">Download image</span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+              ></path>
+            </svg>
+          </button>
+
+          <!-- Pagination Dots -->
+          <div class="flex space-x-3">
+            <div
+              class="pagination-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer active"
+              data-index="0"
+            ></div>
+            <div
+              class="pagination-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer"
+              data-index="1"
+            ></div>
+            <div
+              class="pagination-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer"
+              data-index="2"
+            ></div>
+            <div
+              class="pagination-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer"
+              data-index="3"
+            ></div>
+            <div
+              class="pagination-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer"
+              data-index="4"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      class ImageCarousel {
+        constructor() {
+          this.currentIndex = 0;
+          this.totalImages = 5;
+          this.track = document.querySelector(".carousel-track");
+          this.dots = document.querySelectorAll(".pagination-dot");
+          this.thumbnailsLeft = document.querySelectorAll(".thumbnail-left");
+          this.thumbnailsRight = document.querySelectorAll(".thumbnail-right");
+          this.captionElement = document.getElementById("currentCaption");
+          this.prevBtn = document.getElementById("prevBtn");
+          this.nextBtn = document.getElementById("nextBtn");
+
+          this.captions = [
+            "Caption lorem ipsum dolor amet",
+            "Beautiful vineyard landscape view",
+            "Mountain vineyard scenic view",
+            "Golden hour vineyard landscape",
+            "Coastal vineyard with ocean view",
+          ];
+
+          this.init();
+        }
+
+        init() {
+          // Navigation buttons
+          this.prevBtn.addEventListener("click", () => this.prev());
+          this.nextBtn.addEventListener("click", () => this.next());
+
+          // Pagination dots
+          this.dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => this.goTo(index));
+          });
+
+          // Thumbnails
+          [...this.thumbnailsLeft, ...this.thumbnailsRight].forEach(
+            (thumbnail) => {
+              thumbnail.addEventListener("click", (e) => {
+                const index = parseInt(e.currentTarget.dataset.index);
+                this.goTo(index);
+              });
+            }
+          );
+
+          // Keyboard navigation
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") this.prev();
+            if (e.key === "ArrowRight") this.next();
+          });
+
+          this.updateCarousel();
+        }
+
+        prev() {
+          this.currentIndex =
+            this.currentIndex > 0
+              ? this.currentIndex - 1
+              : this.totalImages - 1;
+          this.updateCarousel();
+        }
+
+        next() {
+          this.currentIndex =
+            this.currentIndex < this.totalImages - 1
+              ? this.currentIndex + 1
+              : 0;
+          this.updateCarousel();
+        }
+
+        goTo(index) {
+          this.currentIndex = index;
+          this.updateCarousel();
+        }
+
+        updateCarousel() {
+          // Update track position
+          const translateX = -this.currentIndex * 100;
+          gsap.to(this.track, {
+            x: `${translateX}%`,
+            duration: 0.6,
+            ease: "power2.out",
+          });
+
+          // Update pagination dots
+          this.dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === this.currentIndex);
+          });
+
+          // Update caption
+          this.captionElement.textContent = this.captions[this.currentIndex];
+
+          // Update thumbnails opacity
+          [...this.thumbnailsLeft, ...this.thumbnailsRight].forEach(
+            (thumbnail) => {
+              const thumbnailIndex = parseInt(thumbnail.dataset.index);
+              if (thumbnailIndex === this.currentIndex) {
+                gsap.to(thumbnail, { opacity: 1, scale: 1.1, duration: 0.3 });
+              } else {
+                gsap.to(thumbnail, { opacity: 0.6, scale: 1, duration: 0.3 });
+              }
+            }
+          );
+
+          // Button hover effects
+          gsap.set([this.prevBtn, this.nextBtn], { scale: 1 });
+        }
+      }
+
+      // Initialize carousel when DOM is loaded
+      document.addEventListener("DOMContentLoaded", () => {
+        new ImageCarousel();
+      });
+
+      // Add smooth hover effects
+      document.querySelectorAll(".nav-arrow").forEach((arrow) => {
+        arrow.addEventListener("mouseenter", () => {
+          gsap.to(arrow, { scale: 1.1, duration: 0.3, ease: "power2.out" });
+        });
+
+        arrow.addEventListener("mouseleave", () => {
+          gsap.to(arrow, { scale: 1, duration: 0.3, ease: "power2.out" });
+        });
+      });
+
+      document.querySelectorAll(".pagination-dot").forEach((dot) => {
+        dot.addEventListener("mouseenter", () => {
+          if (!dot.classList.contains("active")) {
+            gsap.to(dot, { scale: 1.3, duration: 0.3, ease: "power2.out" });
+          }
+        });
+
+        dot.addEventListener("mouseleave", () => {
+          if (!dot.classList.contains("active")) {
+            gsap.to(dot, { scale: 1, duration: 0.3, ease: "power2.out" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
