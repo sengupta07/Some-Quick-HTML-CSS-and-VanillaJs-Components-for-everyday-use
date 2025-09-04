@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Immersive 2-card Carousel — ¼ peek both sides</title>
+    <style>
+      :root {
+        --gap: 24px; /* gap between cards (px) */
+        --peek: 10vw; /* each side peek (10vw -> equals 1/4 of a 40vw card) */
+        --autoplay-ms: 3000;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: Inter, system-ui, Arial, sans-serif;
+        background: #f5f0eb;
+        overflow-x: hidden; /* important for true edge-to-edge */
+        padding: 36px 0;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* edge-to-edge container */
+      .carousel-container {
+        width: 100vw; /* edge-to-edge */
+        position: relative;
+        overflow: hidden;
+        background: transparent;
+        margin: 0 auto;
+      }
+
+      .heading {
+        max-width: 1200px;
+        margin: 0 auto 18px;
+        padding: 0 20px;
+        font-size: 20px;
+        color: #222;
+      }
+
+      /* top-right dots */
+      .controls {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        z-index: 30;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 0 6px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .dot.active {
+        background: #8b1e3f;
+        transform: scale(1.08);
+      }
+
+      /* track: padding-left/right = peek; gap is --gap px */
+      .track {
+        display: flex;
+        gap: var(--gap);
+        padding: 0 var(--peek); /* creates the exact peek on both sides */
+        transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+        will-change: transform;
+        touch-action: pan-y;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      /* card width calculation:
+       Each card must equal 40vw minus half the gap so:
+       2 * card + gap + 2*peek == 100vw
+       card = 40vw - gap/2
+    */
+      .card {
+        flex: 0 0 calc(40vw - (var(--gap) * 0.5));
+        min-height: 380px; /* tall cards */
+        background: #fff;
+        border-radius: 12px;
+        padding: 22px;
+        margin: 0; /* spacing handled by gap */
+        box-shadow: 0 8px 22px rgba(15, 15, 15, 0.07);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .card p {
+        color: #333;
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+      .card strong {
+        display: block;
+        color: #111;
+        margin-top: 8px;
+      }
+      .card small {
+        color: #666;
+      }
+
+      /* small screens tweak */
+      @media (max-width: 900px) {
+        :root {
+          --gap: 18px;
+        }
+        .card {
+          min-height: 320px;
+        }
+      }
+      @media (max-width: 600px) {
+        :root {
+          --peek: 6vw;
+          --gap: 14px;
+        }
+        .card {
+          min-height: 260px;
+        }
+      }
+
+      /* dragging class */
+      .track.dragging {
+        cursor: grabbing;
+        transition: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="heading">What people are saying?</div>
+
+    <div class="carousel-container" id="carouselContainer">
+      <div class="controls" id="controls"></div>
+
+      <div class="track" id="track">
+        <div class="card">
+          <p>
+            "A huge thank you to Martine and Garry for the organisation and
+            execution of a great training session ahead of the opening of our
+            latest venue."
+          </p>
+          <div>
+            <strong>Sylvain Boudou</strong>
+            <small>Head Sommelier, Lucknam Park</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            "Please may I thank the Hallgarten team for putting together and
+            executing a wonderful kick start to our wine tasting season."
+          </p>
+          <div>
+            <strong>Amanda Whiteside</strong>
+            <small>Operations Manager, Gordon's Wine Bar</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            "Our staff feedback was extremely positive, and all enjoyed the
+            opportunity to familiarise themselves with the wines on our list."
+          </p>
+          <div>
+            <strong>John Smith</strong>
+            <small>Wine Director, Example Estate</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            "The training was full of information, including guided tastings of
+            many wines we serve by the glass."
+          </p>
+          <div>
+            <strong>Emma Johnson</strong>
+            <small>Sommelier, Fine Wines</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const container = document.getElementById("carouselContainer");
+        const track = document.getElementById("track");
+        const controls = document.getElementById("controls");
+        const cards = Array.from(track.children);
+        const visibleCount = 2;
+        if (!cards.length) return;
+
+        // position = left-most visible card index (0..maxIndex)
+        const maxIndex = Math.max(0, cards.length - visibleCount);
+        let position = 0;
+        let autoplayTimer = null;
+        const autoplayMs =
+          parseInt(
+            getComputedStyle(document.documentElement).getPropertyValue(
+              "--autoplay-ms"
+            )
+          ) || 3000;
+
+        // build dots (one per possible position)
+        function buildDots() {
+          controls.innerHTML = "";
+          for (let i = 0; i <= maxIndex; i++) {
+            const d = document.createElement("div");
+            d.className = "dot" + (i === position ? " active" : "");
+            d.dataset.index = i;
+            d.addEventListener("click", () => {
+              stopAutoplayThen(() => goTo(parseInt(d.dataset.index, 10)));
+            });
+            controls.appendChild(d);
+          }
+        }
+
+        // measure gap / card width
+        function measure() {
+          const style = getComputedStyle(track);
+          const gapPx = parseFloat(style.gap) || 0;
+          const paddingLeft = parseFloat(style.paddingLeft) || 0;
+          const paddingRight = parseFloat(style.paddingRight) || 0;
+          const cardWidth = cards[0].getBoundingClientRect().width;
+          return { gapPx, paddingLeft, paddingRight, cardWidth };
+        }
+
+        function updateDots() {
+          const dots = Array.from(controls.children);
+          dots.forEach((d, i) => d.classList.toggle("active", i === position));
+        }
+
+        function goTo(idx) {
+          position = Math.max(0, Math.min(maxIndex, idx));
+          const { gapPx, cardWidth } = measure();
+          const offset = position * (cardWidth + gapPx);
+          // track has padding-left = peek, so transform = -offset px
+          track.style.transform = `translateX(${-offset}px)`;
+          updateDots();
+        }
+
+        // autoplay helpers
+        function startAutoplay() {
+          stopAutoplay();
+          autoplayTimer = setInterval(() => {
+            position = position + 1 > maxIndex ? 0 : position + 1;
+            goTo(position);
+          }, autoplayMs);
+        }
+        function stopAutoplay() {
+          if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+          }
+        }
+        function stopAutoplayThen(cb) {
+          stopAutoplay();
+          setTimeout(() => {
+            cb && cb();
+            startAutoplay();
+          }, 120);
+        }
+
+        // pointer drag support
+        let dragging = false;
+        let startX = 0;
+        let startTranslate = 0;
+
+        function getCurrentTranslate() {
+          const style = getComputedStyle(track).transform;
+          if (!style || style === "none") return 0;
+          // matrix(a,b,c,d,tx,ty)
+          const matches = style.match(/matrix.*\((.+)\)/);
+          if (!matches) return 0;
+          const parts = matches[1].split(",").map((s) => parseFloat(s));
+          return parts.length >= 6 ? parts[4] : 0;
+        }
+
+        function pointerDown(e) {
+          dragging = true;
+          track.classList.add("dragging");
+          startX = e.touches ? e.touches[0].clientX : e.clientX;
+          startTranslate = getCurrentTranslate();
+          stopAutoplay();
+          e.preventDefault && e.preventDefault();
+        }
+
+        function pointerMove(e) {
+          if (!dragging) return;
+          const x = e.touches ? e.touches[0].clientX : e.clientX;
+          const dx = x - startX;
+          const newTranslate = startTranslate + dx;
+          track.style.transform = `translateX(${newTranslate}px)`;
+        }
+
+        function pointerUp(e) {
+          if (!dragging) return;
+          dragging = false;
+          track.classList.remove("dragging");
+          const x =
+            (e.changedTouches ? e.changedTouches[0].clientX : e.clientX) ||
+            startX;
+          const dx = x - startX;
+          const { gapPx, cardWidth } = measure();
+          const threshold = Math.min(100, cardWidth * 0.18);
+          if (dx > threshold) {
+            // swipe right -> show previous block
+            position = Math.max(0, position - 1);
+          } else if (dx < -threshold) {
+            // swipe left -> next
+            position = Math.min(maxIndex, position + 1);
+          }
+          goTo(position);
+          startAutoplay();
+        }
+
+        // attach pointer events
+        track.addEventListener("mousedown", pointerDown);
+        window.addEventListener("mousemove", pointerMove);
+        window.addEventListener("mouseup", pointerUp);
+        track.addEventListener("touchstart", pointerDown, { passive: false });
+        window.addEventListener("touchmove", pointerMove, { passive: false });
+        window.addEventListener("touchend", pointerUp);
+
+        // pause on hover
+        container.addEventListener("mouseenter", stopAutoplay);
+        container.addEventListener("mouseleave", startAutoplay);
+
+        // responsive: recalc on resize and snap
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => goTo(position), 120);
+        });
+
+        // init
+        buildDots();
+        goTo(position); // initial position (first two cards visible + left peek)
+        startAutoplay();
+      })();
+    </script>
+  </body>
+</html>
